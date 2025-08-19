@@ -1,0 +1,249 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e0f2f7; /* Azul claro */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 900px;
+}
+
+h1, h2, h3 {
+    color: #2196f3; /* Azul mais escuro */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #bbdefb;
+}
+
+.tab-button {
+    background-color: #e3f2fd;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    transition: background-color 0.3s ease;
+    margin: 0 2px;
+}
+
+.tab-button:hover {
+    background-color: #c5e1ee;
+}
+
+.tab-button.active {
+    background-color: #2196f3;
+    color: white;
+    font-weight: bold;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+    border: 1px solid #b3e5fc;
+    border-radius: 8px;
+    background-color: #f8fcff;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.header-section,
+.measurements-section,
+.buttons-section,
+.history-section,
+.form-section,
+.list-section,
+.report-options {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 1px solid #b3e5fc; /* Borda azul clara */
+    border-radius: 8px;
+    background-color: #f8fcff;
+}
+
+.header-section label,
+.measurements-section label,
+.form-section label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #0d47a1; /* Azul escuro para labels */
+}
+
+.header-section input,
+.header-section select,
+.measurements-section input,
+.form-section input,
+.form-section select,
+.form-section textarea {
+    width: calc(100% - 22px);
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #90caf9; /* Borda azul */
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-section textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.measurements-section .characteristic-item {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, 0.5fr) repeat(4, 0.5fr); /* Nome, 3 apontamentos, Min, Max, Média, Range */
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #e3f2fd;
+    border-radius: 5px;
+    background-color: #ffffff;
+}
+
+.measurements-section .characteristic-item label {
+    margin-bottom: 0;
+}
+
+.measurements-section .characteristic-item input[type="number"] {
+    width: calc(100% - 10px);
+    text-align: center;
+}
+
+.measurements-section .characteristic-item .calculated-value {
+    font-weight: bold;
+    text-align: center;
+    background-color: #e3f2fd;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.buttons-section,
+.form-section,
+.report-options {
+    text-align: center;
+}
+
+.buttons-section button,
+.form-section button,
+.report-options button {
+    background-color: #2196f3; /* Azul */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: background-color 0.3s ease;
+}
+
+.buttons-section button:hover,
+.form-section button:hover,
+.report-options button:hover {
+    background-color: #1976d2; /* Azul mais escuro no hover */
+}
+
+.history-item,
+.list-section ul li {
+    background-color: #e3f2fd; /* Azul claro para itens do histórico */
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #bbdefb;
+}
+
+.history-item h3 {
+    color: #1565c0;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.history-item p {
+    margin: 5px 0;
+}
+
+.history-item .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.history-item .summary-table th,
+.history-item .summary-table td {
+    border: 1px solid #90caf9;
+    padding: 8px;
+    text-align: left;
+}
+
+.history-item .summary-table th {
+    background-color: #bbdefb;
+    color: #0d47a1;
+}
+
+.list-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.list-section ul li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.list-section ul li button {
+    background-color: #f44336;
+    padding: 5px 10px;
+    font-size: 14px;
+}
+
+.list-section ul li button:hover {
+    background-color: #d32f2f;
+}
+
+/* Validação de campos */
+input.valid,
+textarea.valid,
+select.valid {
+    border-color: #4CAF50; /* Verde */
+}
+
+input.invalid,
+textarea.invalid,
+select.invalid {
+    border-color: #f44336; /* Vermelho */
+}
+
+@media (max-width: 768px) {
+    .measurements-section .characteristic-item {
+        grid-template-columns: 1fr; /* Empilha em telas menores */
+    }
+    .tabs {
+        flex-direction: column;
+    }
+    .tab-button {
+        border-radius: 8px;
+        margin-bottom: 5px;
+    }
+}
+
